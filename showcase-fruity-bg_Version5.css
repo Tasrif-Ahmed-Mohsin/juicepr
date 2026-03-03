@@ -1,0 +1,213 @@
+/* ================================================
+   SHOWCASE FRUITY BACKGROUND
+   Floating fruit images behind the product slider
+   Adapted from the product catalog's fruity-bg system
+   ================================================ */
+
+.showcase-fruity-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; /* Above background-overlay, below product showcase (z-index: 2) */
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* Enable pointer events on the container for mouse interaction */
+.showcase-container {
+    /* Already has position: relative from main CSS */
+}
+
+/* Base fruit style — small, semi-transparent, gentle shadow */
+.showcase-fruit {
+    position: absolute;
+    opacity: 0.2;
+    filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.07));
+    will-change: transform, opacity;
+    pointer-events: none;
+    width: 52px;
+    height: auto;
+    animation: showcaseFruitDrift 16s linear infinite;
+    /* Smooth transition for mouse-repel effect */
+    transition: left 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                top 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.3s ease;
+}
+
+/* ================================================
+   PLACEMENT VARIANTS
+   Scattered positions across the showcase viewport
+   ================================================ */
+
+/* Watermelon positions */
+.showcase-fruit.watermelon.s-variant1 { left: 5%;  top: 12%; }
+.showcase-fruit.watermelon.s-variant2 { left: 72%; top: 8%;  }
+.showcase-fruit.watermelon.s-variant3 { left: 18%; top: 78%; }
+.showcase-fruit.watermelon.s-variant4 { left: 85%; top: 65%; }
+
+/* Pineapple positions */
+.showcase-fruit.pineapple.s-variant1 { left: 90%; top: 15%; }
+.showcase-fruit.pineapple.s-variant2 { left: 8%;  top: 88%; }
+.showcase-fruit.pineapple.s-variant3 { left: 55%; top: 5%;  }
+.showcase-fruit.pineapple.s-variant4 { left: 38%; top: 85%; }
+
+/* Citrus / Lemon positions */
+.showcase-fruit.citrus.s-variant1 { left: 28%; top: 45%; }
+.showcase-fruit.citrus.s-variant2 { left: 78%; top: 35%; }
+.showcase-fruit.citrus.s-variant3 { left: 60%; top: 75%; }
+.showcase-fruit.citrus.s-variant4 { left: 12%; top: 55%; }
+
+/* Mango positions */
+.showcase-fruit.mango.s-variant1 { left: 42%; top: 18%; }
+.showcase-fruit.mango.s-variant2 { left: 68%; top: 52%; }
+.showcase-fruit.mango.s-variant3 { left: 3%;  top: 35%; }
+
+/* Coffee positions */
+.showcase-fruit.coffee.s-variant1 { left: 48%; top: 68%; }
+.showcase-fruit.coffee.s-variant2 { left: 92%; top: 42%; }
+
+/* ================================================
+   DRIFT ANIMATION
+   Gentle floating bubble motion (adapted from fruity-bg)
+   ================================================ */
+
+@keyframes showcaseFruitDrift {
+    0% {
+        transform: translateY(0) translateX(0) scale(1) rotate(-8deg);
+        opacity: 0.15;
+    }
+    15% {
+        transform: translateY(-6vh) translateX(4vw) scale(1.06) rotate(5deg);
+        opacity: 0.25;
+    }
+    30% {
+        transform: translateY(-14vh) translateX(-5vw) scale(0.95) rotate(-10deg);
+        opacity: 0.22;
+    }
+    45% {
+        transform: translateY(-8vh) translateX(8vw) scale(1.08) rotate(12deg);
+        opacity: 0.28;
+    }
+    60% {
+        transform: translateY(-20vh) translateX(-3vw) scale(0.92) rotate(-6deg);
+        opacity: 0.20;
+    }
+    75% {
+        transform: translateY(-12vh) translateX(6vw) scale(1.04) rotate(8deg);
+        opacity: 0.26;
+    }
+    100% {
+        transform: translateY(0) translateX(0) scale(1) rotate(-8deg);
+        opacity: 0.15;
+    }
+}
+
+/* ================================================
+   PER-FRUIT TYPE ANIMATION TIMING
+   Each fruit type gets different duration/delay
+   for organic, non-synchronized movement
+   ================================================ */
+
+.showcase-fruit.watermelon { animation-duration: 28s; animation-delay: 0s;    }
+.showcase-fruit.pineapple  { animation-duration: 34s; animation-delay: 2.5s;  }
+.showcase-fruit.citrus     { animation-duration: 24s; animation-delay: 1.2s;  }
+.showcase-fruit.mango      { animation-duration: 30s; animation-delay: 3.8s;  }
+.showcase-fruit.coffee     { animation-duration: 26s; animation-delay: 1.8s;  }
+
+/* Stagger individual variants for even more organic feel */
+.showcase-fruit.s-variant1 { animation-delay: 0s;   }
+.showcase-fruit.s-variant2 { animation-delay: 3s;   }
+.showcase-fruit.s-variant3 { animation-delay: 6s;   }
+.showcase-fruit.s-variant4 { animation-delay: 9s;   }
+
+/* ================================================
+   PRODUCT-THEME OPACITY BOOST
+   When a product is active, its matching fruits
+   become slightly more visible
+   ================================================ */
+
+/* Watermelon active (product 0) */
+body[data-product="0"] .showcase-fruit.watermelon {
+    opacity: 0.35;
+    filter: drop-shadow(0 4px 16px rgba(232, 71, 76, 0.15));
+}
+
+/* Pineapple active (product 1) */
+body[data-product="1"] .showcase-fruit.pineapple {
+    opacity: 0.35;
+    filter: drop-shadow(0 4px 16px rgba(245, 183, 49, 0.15));
+}
+
+/* Lemon-Guava / Citrus active (product 2) */
+body[data-product="2"] .showcase-fruit.citrus {
+    opacity: 0.35;
+    filter: drop-shadow(0 4px 16px rgba(168, 216, 110, 0.15));
+}
+
+/* FruitFizz active (product 3) — boost all fruits slightly */
+body[data-product="3"] .showcase-fruit {
+    opacity: 0.28;
+}
+body[data-product="3"] .showcase-fruit.mango {
+    opacity: 0.35;
+    filter: drop-shadow(0 4px 16px rgba(232, 119, 76, 0.15));
+}
+
+/* Smooth transition for opacity changes on product switch */
+.showcase-fruit {
+    transition: opacity 1s ease-in-out,
+                filter 1s ease-in-out,
+                left 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                top 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.3s ease;
+}
+
+/* ================================================
+   MOUSE-REPEL POP EFFECT
+   Applied via JS — when mouse gets close,
+   fruit jumps away with a scale pop
+   ================================================ */
+
+.showcase-fruit.fruit-pop {
+    transform: scale(1.25) !important;
+}
+
+/* ================================================
+   RESPONSIVE
+   Smaller fruits on smaller screens
+   ================================================ */
+
+@media (max-width: 1024px) {
+    .showcase-fruit {
+        width: 40px;
+        opacity: 0.18;
+    }
+}
+
+@media (max-width: 768px) {
+    .showcase-fruit {
+        width: 32px;
+        opacity: 0.15;
+    }
+}
+
+@media (max-width: 480px) {
+    .showcase-fruit {
+        width: 24px;
+        opacity: 0.12;
+    }
+}
+
+/* ================================================
+   REDUCED MOTION
+   Respect user preferences
+   ================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .showcase-fruit {
+        animation: none !important;
+        opacity: 0.1;
+    }
+}
